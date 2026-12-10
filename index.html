@@ -115,11 +115,19 @@ header{grid-template-columns:1fr auto;grid-template-areas:"l c" "s s";gap:5px;pa
 #spotlight{margin-top:7px;background:var(--cd);border:1px solid var(--bd)}#spotlight button{display:flex;align-items:center;gap:12px;min-height:76px;padding:6px;color:var(--wn)}#spotlight button:before{display:none}#spotlight img{position:static;width:66px;height:66px;border-radius:2px;z-index:0}.spot-info{position:static;gap:1px}.spot-info strong{font-size:19px}.spot-info>span{font-size:13px}.spot-arrow{position:static;margin-left:auto;margin-right:9px;border-color:var(--bd);flex-shrink:0}
 #departments{margin:15px 0 0}#departments button{flex-direction:column;gap:5px;flex:0 0 82px;padding:6px 2px;background:none;border:0}#departments i{display:none}#departments span{font-size:14px}#departments img{width:62px;height:62px;border:1px solid var(--bd);padding:2px}
 }
+#spotlight{position:relative}#spotlight .next-spot{position:absolute;inset:12px 12px auto auto;width:auto;height:36px;min-height:36px;padding:0 13px;border-radius:24px;background:#fff9f0;color:#471528;font-size:13px;box-shadow:0 2px 9px #0002}#spotlight .next-spot:before{display:none}
+#collections{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:50px 0}
+.collection{display:grid;grid-template-columns:1fr 48%;align-items:stretch;min-width:0;text-align:left;border:0;padding:0;background:#4c202b;color:#fff4e7;cursor:pointer;overflow:hidden}
+.collection:nth-child(2){background:#e3c0ae;color:#45252b}.collection img{width:100%;height:100%;min-height:195px;max-height:270px;object-fit:cover}
+.collection-copy{padding:clamp(14px,2.4vw,38px);display:flex;align-items:start;justify-content:center;flex-direction:column;gap:10px}.collection-copy small{font-size:11px;letter-spacing:.1em;text-transform:uppercase}.collection-copy strong{font:400 clamp(23px,3.25vw,55px)/1 Georgia,serif;letter-spacing:-.05em}.collection-copy>span{margin-top:12px;font-size:13px;border-bottom:1px solid currentColor}
+#matches{position:absolute;top:100%;left:max(14px,calc((100% - 1180px)/2));width:min(440px,calc(100% - 28px));padding:8px;background:var(--cd);border:1px solid var(--bd);box-shadow:0 12px 30px #30142024;max-height:50vh;overflow:auto}
+#matches button{width:100%;display:flex;align-items:center;gap:10px;padding:7px;text-align:left;background:none;border:0;cursor:pointer}#matches button:hover{background:var(--iv)}#matches img{width:45px;height:45px;object-fit:cover}#matches small{display:block;color:var(--mu)}#matches b{margin-left:auto;white-space:nowrap}
+@media(max-width:640px){#spotlight .next-spot{position:static;display:block;width:100%;margin:0;border-radius:0;border-top:1px solid var(--bd);box-shadow:none;min-height:32px;height:32px}#collections{grid-template-columns:1fr;gap:8px;margin:32px 0}.collection img{height:138px;min-height:0}.collection-copy strong{font-size:35px}}
 </style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png"></head><body>
 <header><div class="logo"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 34,12 30,32 20,38 10,32 6,12" fill="#b01237" stroke="#c9956f" stroke-width="2"/><polygon points="20,3 26,16 14,16" fill="#e0405f"/><polygon points="6,12 14,16 10,32" fill="#8a0d2a"/><polygon points="34,12 26,16 30,32" fill="#7a0b25"/></svg><span>Rubi<small>Mais Preciosa</small></span></div>
-<input id="q" type="search" placeholder="Buscar produtos…" aria-label="Buscar"><button class="b cartb" data-a="cart">Carrinho <span id="cc">0</span></button></header>
+<input id="q" type="search" placeholder="Buscar produtos…" aria-label="Buscar"><button class="b cartb" data-a="cart">Carrinho <span id="cc">0</span></button><section id="matches" aria-label="Resultados da busca" hidden></section></header>
 <section class="storefront" aria-label="Vitrine Rubi"><div class="hero"><div class="hc"><h1>Realce sua beleza.<br><em>Revele seu valor.</em></h1><p>Descubra perfumes, maquiagem e cuidados para a sua rotina.</p><a class="b cta" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a></div><div class="campaign" id="hi" aria-hidden="true"><img src="img/campanha-rubi.jpg" alt="" fetchpriority="high"></div></div><aside id="spotlight" hidden></aside></section><div class="trust"><div><b>Pedido pelo WhatsApp</b>Rápido e sem cadastro</div><div><b>Entrega ou retirada</b>Você escolhe</div><div><b>PIX, cartão ou dinheiro</b>Combine com a loja</div></div>
-<main><nav id="departments" aria-label="Comprar por categoria" hidden></nav><h2 id="fh">Destaques</h2><div class="grid" id="feat"></div><h2 id="catalogo">Catálogo</h2><div class="chips" id="chips"></div>
+<main><nav id="departments" aria-label="Comprar por categoria" hidden></nav><h2 id="fh">Destaques</h2><div class="grid" id="feat"></div><section id="collections" aria-label="Coleções da loja" hidden></section><h2 id="catalogo">Catálogo</h2><div class="chips" id="chips"></div>
 <div class="fl"><select id="sort" aria-label="Ordenar"><option value="new">Novidades</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option></select><input id="max" type="number" min="0" step="0.01" placeholder="Preço máximo (R$)"></div>
 <div class="grid" id="grid"></div></main>
 <footer><div class="fg"><div><h4>Rubi Mais Preciosa</h4><p style="margin:0">Realce sua beleza. Revele seu valor.</p></div><div><h4>Informações</h4><a data-a="pol" data-k="entrega">Entrega e retirada</a><a data-a="pol" data-k="troca">Troca e devolução</a><a data-a="pol" data-k="priv">Privacidade</a><a data-a="pol" data-k="contato">Contato</a><a data-a="my">Meus pedidos</a><a id="ins" data-a="ins" hidden>📲 Instalar app</a></div><div><h4>Atendimento</h4><div id="fi"></div></div></div><small>© Rubi Mais Preciosa · <a data-a="admin">Área administrativa</a></small></footer>
@@ -141,6 +149,7 @@ const ask=(msg,fn)=>{ask.f=fn;modal(`<p>${esc(msg)}</p><button class="b" data-a=
 const hd=()=>{const n=cart.reduce((s,c)=>s+c.q,0),t=cart.reduce((s,c)=>{const p=prod(c.id);return s+(p?pr(p)*c.q:0)},0),b=$('#cb');$('#cc').textContent=n;b.hidden=!n;b.textContent='🛒 Ver carrinho ('+n+') · '+brl(t)};
 const card=p=>{const pp=pr(p),np=!(pp>0),o=p.stock<1||np,off=!np&&pp<p.price?Math.round((1-pp/p.price)*100):0;return `<article class="card"><div class="im" data-a="det" data-id="${p.id}" role="button" tabindex="0" aria-label="Ver detalhes de ${esc(p.name)}">${p.img?`<img loading="lazy" src="${p.img}" alt="${esc(p.name)}">`:'<span>'+(ico[p.cat]||'💎')+'</span>'}${p.demo?'<i class="tag">Demonstração</i>':''}${off?`<i class="tag off">-${off}%</i>`:''}${!np&&p.stock===1?'<i class="tag last">Última unidade</i>':''}${!np&&p.stock<1?'<i class="tag out">Esgotado</i>':''}<button class="fav ${fv.includes(p.id)?'on':''}" data-a="fav" data-id="${p.id}" aria-label="Favoritar" aria-pressed="${fv.includes(p.id)}">♥</button></div><div class="cb"><small class="ct">${esc(p.cat)}</small><h3>${esc(p.name)}</h3><p class="pc">${np?'<span class="soon">Preço em breve</span>':(pp<p.price?'<s>'+brl(p.price)+'</s> ':'')+'<b>'+brl(pp)+'</b>'}</p><div class="act">${p.vars.length?`<select data-variacao aria-label="Variação">${p.vars.map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:''}<div class="br"><button class="b" data-a="add" data-id="${p.id}" ${o?'disabled':''}>${np?'Em breve':o?'Indisponível':'Adicionar'}</button><button class="l ic" data-a="det" data-id="${p.id}" aria-label="Detalhes">ⓘ</button></div></div></div></article>`};
 function list(){let r=S.products.filter(p=>p.active);if(f.q)r=r.filter(p=>(p.name+' '+p.desc).toLowerCase().includes(f.q));if(f.cat==='Ofertas')r=r.filter(p=>pr(p)<p.price);else if(f.cat==='Favoritos')r=r.filter(p=>fv.includes(p.id));else if(f.cat&&f.cat!=='Novidades')r=r.filter(p=>p.cat===f.cat);if(f.max)r=r.filter(p=>pr(p)<=+f.max);return r.sort((a,b)=>f.sort==='asc'?pr(a)-pr(b):f.sort==='desc'?pr(b)-pr(a):b.t-a.t)}
+let spotlightIndex=0;
 function renderDepartments(active,featured){
   const groups=new Map();
   for(const product of active){
@@ -149,11 +158,32 @@ function renderDepartments(active,featured){
   const nav=$('#departments');
   nav.hidden=!groups.size;
   nav.innerHTML=Array.from(groups,([category,p])=>`<button type="button" data-a="department" data-c="${esc(category)}">${p.img?`<img loading="lazy" src="${esc(p.img)}" alt="">`:''}<span>${esc(category)}</span><i aria-hidden="true">↗</i></button>`).join('');
-  const choice=featured.find(p=>p.img&&pr(p)>0&&p.stock>0);
+  const choices=featured.filter(p=>p.img&&pr(p)>0&&p.stock>0); const choice=choices[spotlightIndex%choices.length];
   const spot=$('#spotlight');
   spot.hidden=!choice;
   spot.innerHTML=choice?`<button data-a="det" data-id="${choice.id}" aria-label="Ver ${esc(choice.name)}"><img src="${esc(choice.img)}" alt=""><span class="spot-info"><small>${esc(choice.brand||choice.cat)}</small><strong>${esc(choice.name)}</strong><span>${brl(pr(choice))}</span></span><span class="spot-arrow" aria-hidden="true">↗</span></button>`:'';
+
+  if(choices.length>1)spot.insertAdjacentHTML('beforeend',`<button class="next-spot" data-a="nextSpot" aria-label="Próximo destaque">${spotlightIndex%choices.length+1} / ${choices.length} &nbsp; →</button>`);
+  const collections=['Perfumes','Maquiagem'].map(cat=>{
+    const items=active.filter(p=>p.cat===cat&&p.img);
+    if(!items.length)return '';
+    const cover=items[items.length-1];
+    return `<button class="collection" data-a="department" data-c="${esc(cat)}"><span class="collection-copy"><small>${items.length} ${items.length===1?'produto':'produtos'}</small><strong>${esc(cat)}</strong><span>Ver coleção &nbsp; →</span></span><img loading="lazy" src="${esc(cover.img)}" alt=""></button>`;
+  }).join('');
+  $('#collections').innerHTML=collections;
+  $('#collections').hidden=!collections;
 }
+function updateMatches(){
+  const panel=$('#matches'),term=$('#q').value.trim();
+  panel.hidden=!term||document.activeElement!==$('#q');
+  if(panel.hidden)return;
+  const results=S.products.filter(p=>p.active&&norm(p.name+' '+p.cat+' '+p.brand).includes(norm(term))).slice(0,5);
+  panel.innerHTML=results.map(p=>`<button data-a="det" data-id="${p.id}">${p.img?`<img src="${esc(p.img)}" alt="">`:''}<span>${esc(p.name)}<small>${esc(p.cat)}</small></span><b>${pr(p)>0?brl(pr(p)):'Em breve'}</b></button>`).join('')||'<p>Nenhum produto encontrado.</p>';
+}
+document.addEventListener('input',e=>{if(e.target.id==='q')updateMatches()});
+document.addEventListener('focusin',e=>{if(e.target.id==='q')updateMatches();else if(!e.target.closest('#matches'))$('#matches').hidden=true});
+document.addEventListener('click',e=>{if(e.target.id!=='q')$('#matches').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#matches').hidden=true;if(e.target.id==='q'&&e.key==='ArrowDown'&&!$('#matches').hidden){e.preventDefault();$('#matches button')?.focus()}});
 function shop(){const active=S.products.filter(p=>p.active),fl=active.filter(p=>p.feat);renderDepartments(active,fl);$('#feat').innerHTML=fl.map(card).join('');$('#fh').hidden=$('#feat').hidden=!fl.length;$('#chips').innerHTML=['',...cats(),'Ofertas','Novidades','Favoritos'].map(c=>`<button class="${f.cat===c?'on':''}" data-a="cat" data-c="${esc(c)}">${c||'Todos'}</button>`).join('');const l=list();$('#grid').innerHTML=l.map(card).join('')||'<p>Nenhum produto encontrado.</p>';const w=(S.cfg.wa||'').replace(/\D/g,'');$('#fi').innerHTML=(w?`<a data-a="wa">💬 ${w.replace(/^(\d{2})(\d{2})(\d{5})(\d{4})$/,'+$1 $2 $3-$4')}</a>`:'')+(S.cfg.hours?`<div>🕒 ${esc(S.cfg.hours)}</div>`:'')+(S.cfg.insta?`<div>📷 ${esc(S.cfg.insta)}</div>`:'')}
 const quantityInCart=id=>cart.reduce((sum,item)=>sum+(item.id==id?item.q:0),0);
 const addC=(id,v)=>{const p=prod(id);if(!p||!p.active||p.stock<1)return toast('Produto indisponível.');const c=cart.find(c=>c.id==id&&c.v==v);if(quantityInCart(id)+1>p.stock)return toast('Estoque máximo atingido ('+p.stock+').');c?c.q++:cart.push({id,v,q:1});saveC();toast('Adicionado ao carrinho.')};
@@ -249,6 +279,7 @@ const findCup=code=>{code=(code||'').trim().toUpperCase();for(const l of (S.cfg.
 const disc=s=>!cpn?0:Math.min(s,Math.round((cpn.pct?s*cpn.pct/100:cpn.off)*100)/100);
 const myAdd=o=>{const L=ld(K+'my',[]);L.unshift({id:o.id,date:o.date||new Date().toISOString(),total:o.total});sv(K+'my',L.slice(0,20))};
 A.cup=()=>{cpn=findCup($('#cup').value);$('#cm').textContent=cpn?'Cupom aplicado!':'Cupom inválido ou inexistente.';upd()};
+A.nextSpot=()=>{spotlightIndex++;shop();$("#spotlight .next-spot")?.focus()};
 A.department=d=>{f.cat=d.c;f.q="";f.max="";$("#q").value="";$("#max").value="";shop();$("#catalogo").scrollIntoView()};
 A.fav=d=>{const id=+d.id;fv=fv.includes(id)?fv.filter(x=>x!==id):[...fv,id];sv(K+'fv',fv);shop()};
 A.shr=d=>{const p=prod(d.id);navigator.share({title:p.name,text:p.name+' na Rubi Mais Preciosa',url:location.href.split('#')[0]}).catch(()=>{})};
