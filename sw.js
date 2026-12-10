@@ -4,7 +4,7 @@ const catalogUrl = new URL('produtos.json', self.registration.scope).href;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll(['./', 'index.html', 'config.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', catalogUrl]);
+    await cache.addAll(['./', 'index.html', 'config.js', 'manifest.json', 'img/campanha-rubi.jpg', 'icons/icon-192.png', 'icons/icon-512.png', catalogUrl]);
     const catalog = await (await cache.match(catalogUrl)).json();
     const photos = catalog.products.map(product => product.img).filter(path => path?.startsWith('img/'));
     await cache.addAll([...new Set(photos)]);
