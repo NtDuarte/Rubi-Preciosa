@@ -42,10 +42,45 @@ footer{background:#3d0a19;color:#f3e4dc;margin-top:36px;padding:32px 16px 20px}.
 [hidden]{display:none!important}.fav{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;border:0;background:#fffe;color:#9a8a8f;font-size:19px;cursor:pointer;box-shadow:0 1px 6px #0003}.fav.on{color:var(--rb)}
 img{max-width:100%}.hc{min-width:0}.im img,.hi img{max-width:none}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}.kp div{background:var(--iv);border:1px solid var(--bd);border-radius:12px;padding:10px}.kp small{display:block;color:var(--mu)}.kp b{font-size:18px;color:var(--wn)}#t{bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + 84px)}
+
+/* Identidade da vitrine */
+:root{--rb:#982649;--rb2:#701735;--wn:#502237;--rg:#b77864;--iv:#fcf8f4;--bd:#e8dcd6;--tx:#382c31;--mu:#705f63;--cd:#fffdfb;--sh:0 3px 14px #4925360a}
+body{font-family:"Segoe UI",system-ui,sans-serif}
+header{padding:12px max(5vw,calc((100% - 1180px)/2));border-top:4px solid var(--rb);box-shadow:none}
+.logo{gap:10px}.logo span{font:600 32px/.92 Georgia,serif;letter-spacing:-.055em}.logo small{display:block;margin-top:5px;font:600 9px/1.2 system-ui;letter-spacing:.19em;text-transform:uppercase}
+#q{border-radius:30px;background:var(--iv);padding-inline:20px}
+.cartb,.cta{border-radius:100px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+#cc{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:20px;background:#ffffff24}
+.hero{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:1.12fr 1fr;text-align:left;gap:4%;padding:clamp(36px,5vw,80px) max(6vw,calc((100% - 1120px)/2));background:radial-gradient(ellipse at 94% 100%,#d9a8a7 0,transparent 58%),linear-gradient(115deg,#faf0e8,#efcfc7);color:#512237}
+.hero:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff70;border-radius:50%;width:64vw;height:64vw;right:-22vw;top:-24vw;pointer-events:none}
+.hero h1{margin:0;font:normal clamp(42px,5.1vw,78px)/1.04 Georgia,serif;letter-spacing:-.055em}
+.hero h1 em{color:#942e50;font-weight:400}.hero p{margin:18px 0 25px;max-width:37ch;color:#614451;opacity:1}.hero .cta{background:#76223f;border:0;color:white;padding:0 21px;min-height:46px}.cta span{font-size:20px}
+.hi{position:relative;display:block;width:100%;max-width:490px;aspect-ratio:1.56;justify-self:center}
+.hi img{position:absolute;width:45%;height:84%;inset:7% auto auto 4%;object-fit:cover;background:#f6e7df;border:5px solid #fff9f3;border-radius:48% 48% 9px 9px;transform:rotate(-8deg);box-shadow:0 10px 24px #57313b29}
+.hi img:nth-child(2){width:42%;height:79%;left:47%;top:4%;transform:rotate(8deg)}
+.hi img:nth-child(3){width:31%;height:52%;left:37%;top:48%;transform:rotate(3deg);border-radius:50% 50% 8px 8px}
+.trust{margin:0 auto;padding:16px 0;gap:0;max-width:1180px;border-bottom:1px solid var(--bd)}
+.trust div{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0 8px}.trust div+div{border-left:1px solid var(--bd)}.trust b{font-weight:600}
+main{max-width:1220px;padding:4px 20px 28px}
+main h2{display:flex;align-items:center;gap:22px;font:400 clamp(32px,3.6vw,52px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:36px 0 19px;padding:0}
+main h2:after{position:static;flex:1;height:1px;background:var(--bd)}
+#catalogo{margin-top:52px}.grid{gap:clamp(10px,1.5vw,22px)}
+.card{border-radius:18px;box-shadow:none}.cb{padding:clamp(9px,1.25vw,18px);gap:6px}.card h3{font:500 clamp(16px,1.4vw,21px)/1.24 Georgia,serif;color:var(--wn);min-height:2.48em}
+.ct{font-size:10px;font-weight:650;letter-spacing:.12em}.pc b{font-weight:650}.br .b,.br .ic{border-radius:12px}
+.tag.last{background:#fff9f2;color:#643c36;border:1px solid #decbc2}.tag.last,.tag.out{left:7px;bottom:8px}.fav{top:8px;bottom:auto}.tag.off{top:auto;bottom:28px;left:7px;right:auto}
+.fl{margin:10px 0 20px}.chips .on{background:var(--wn);border-color:var(--wn)}
+@media(max-width:640px){
+header{padding:8px 14px;gap:7px}.logo span{font-size:26px}.logo small{font-size:8px}.cartb{min-height:40px}
+.hero{grid-template-columns:1fr;gap:15px;padding:27px 20px 19px;text-align:center}.hero h1{font-size:clamp(38px,9vw,54px)}.hero p{margin:12px auto 15px;font-size:14px}
+.hi{width:min(72%,255px);aspect-ratio:2}.hi img{border-width:3px}.trust{padding:12px 4px}.trust div{font-size:10px}.trust b{font-size:11px}
+main{padding-inline:12px}.card{border-radius:13px}.br .ic{width:34px}.br .b{font-size:14px}.act select{padding-inline:5px}main h2{margin-top:25px}
+}
+@media(prefers-color-scheme:dark){:root{--iv:#21191d;--cd:#302328;--tx:#f4e6e8;--bn:#f0c6d2;--bd:#503d45;--wn:#f3c3d1;--mu:#d1b9c0}.chips .on{color:#422031}.pc b,.l{color:#f2b1c3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,button{transition:none}.card:hover{transform:none}}
 </style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png"></head><body>
-<div class="top">Peça pelo WhatsApp · Entrega ou retirada<span class="dk"> · PIX, cartão ou dinheiro</span></div><header><div class="logo"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 34,12 30,32 20,38 10,32 6,12" fill="#b01237" stroke="#c9956f" stroke-width="2"/><polygon points="20,3 26,16 14,16" fill="#e0405f"/><polygon points="6,12 14,16 10,32" fill="#8a0d2a"/><polygon points="34,12 26,16 30,32" fill="#7a0b25"/></svg>Rubi Mais Preciosa</div>
-<input id="q" type="search" placeholder="Buscar produtos…" aria-label="Buscar"><button class="b cartb" data-a="cart">🛒 Carrinho (<span id="cc">0</span>)</button></header>
-<div class="hero"><div class="hc"><h1>Realce sua beleza. Revele seu valor.</h1><p>Maquiagem, skincare, perfumes, roupas e acessórios para você.</p><a class="b cta" href="#catalogo">Ver produtos</a></div><div class="hi" id="hi" aria-hidden="true"></div></div><div class="trust"><div><b>💬 Pedido pelo WhatsApp</b>Rápido e sem cadastro</div><div><b>🛵 Entrega ou retirada</b>Você escolhe</div><div><b>💳 PIX, cartão ou dinheiro</b>Combine com a loja</div></div>
+<header><div class="logo"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 34,12 30,32 20,38 10,32 6,12" fill="#b01237" stroke="#c9956f" stroke-width="2"/><polygon points="20,3 26,16 14,16" fill="#e0405f"/><polygon points="6,12 14,16 10,32" fill="#8a0d2a"/><polygon points="34,12 26,16 30,32" fill="#7a0b25"/></svg><span>Rubi<small>Mais Preciosa</small></span></div>
+<input id="q" type="search" placeholder="Buscar produtos…" aria-label="Buscar"><button class="b cartb" data-a="cart">Carrinho <span id="cc">0</span></button></header>
+<div class="hero"><div class="hc"><h1>Realce sua beleza.<br><em>Revele seu valor.</em></h1><p>Maquiagem, skincare, perfumes, roupas e acessórios para você.</p><a class="b cta" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a></div><div class="hi" id="hi" aria-hidden="true"></div></div><div class="trust"><div><b>Pedido pelo WhatsApp</b>Rápido e sem cadastro</div><div><b>Entrega ou retirada</b>Você escolhe</div><div><b>PIX, cartão ou dinheiro</b>Combine com a loja</div></div>
 <main><h2 id="fh">Destaques</h2><div class="grid" id="feat"></div><h2 id="catalogo">Catálogo</h2><div class="chips" id="chips"></div>
 <div class="fl"><select id="sort" aria-label="Ordenar"><option value="new">Novidades</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option></select><input id="max" type="number" min="0" step="0.01" placeholder="Preço máximo (R$)"></div>
 <div class="grid" id="grid"></div></main>
